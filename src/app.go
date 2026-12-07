@@ -453,7 +453,7 @@ func (a *App) globalKeys(ev *tcell.EventKey) *tcell.EventKey {
 	case tcell.KeyCtrlG:
 		a.gotoLine()
 		return nil
-	case tcell.KeyCtrlB:
+	case tcell.KeyCtrlE, tcell.KeyCtrlB: // Ctrl+B is tmux's prefix, so Ctrl+E is the main key
 		a.closeFind()
 		if a.tree.HasFocus() {
 			a.tv.SetFocus(a.editor)
@@ -1081,7 +1081,7 @@ const helpText = `[::b]note[::-] — notes in %s (autosaved %.1fs after you stop
 
 [yellow::b]Files[-::-]
   Ctrl+N          new note (".txt" added unless you type an extension; "work/todo" makes folders)
-  Ctrl+B          switch between file list and editor      Esc  back to editor
+  Ctrl+E          switch between file list and editor (or Ctrl+B)   Esc  back to editor
   In the list:    Enter open · n new note · N new folder · r/F2 rename · d/Del trash · . hidden files
   Right-click     file list menu (new, rename, trash…)
   Ctrl+W          close the note (it's saved first)

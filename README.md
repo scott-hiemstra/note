@@ -74,7 +74,7 @@ note --version
 ```
 
 - **New note:** press **Ctrl+N** and type a name. `.txt` is added unless you type an extension, and `projects/plan` creates the `projects` folder as well. Leave the name empty to get a timestamp name.
-- **Open a note:** click it in the list, or move with the arrow keys and press Enter. **Ctrl+B** switches between the list and the editor.
+- **Open a note:** click it in the list, or move with the arrow keys and press Enter. **Ctrl+E** switches between the list and the editor.
 - **Close a note:** **Ctrl+W**. It's saved first.
 - **Rename, delete, new folder:** right-click in the list, or select an entry and press **r** (rename), **d** (move to Trash), **N** (new folder).
 - **Everything else:** press **F1** for the full key list, or **F10** for a menu.
@@ -114,7 +114,7 @@ Searches ignore case unless you type a capital letter.
 | Ctrl+W | Close note |
 | Ctrl+S | Save now (not needed: notes save themselves) |
 | Ctrl+Q | Quit (everything is saved) |
-| Ctrl+B | Switch between file list and editor |
+| Ctrl+E | Switch between file list and editor (Ctrl+B also works outside tmux) |
 | Ctrl+P / Ctrl+F / Ctrl+G | Search all notes / find in note / go to line |
 | Ctrl+C / Ctrl+X / Ctrl+V | Copy / cut / paste |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
@@ -163,6 +163,7 @@ Tips for the people connecting:
 - **Copying out of note** puts the text on *your own computer's* clipboard, using a terminal feature called OSC 52. iTerm2, Ghostty, WezTerm, kitty and Windows Terminal support it; macOS's built-in Terminal and PuTTY don't. If you use tmux on the server, add `set -g set-clipboard on` to `~/.tmux.conf`.
 - **Pasting from your computer:** use your terminal's paste shortcut: Cmd+V on macOS, Ctrl+V or Ctrl+Shift+V in Windows Terminal, right-click in PuTTY.
 - **On macOS**, the Alt shortcuts need the Option key to act as Alt. Turn on "Use Option as Meta key" in Terminal, "Esc+" for the Option key in iTerm2, or `macos-option-as-alt = true` in Ghostty. Otherwise use the right-click and F10 menus, which have the same actions.
+- **tmux and screen:** `note` avoids tmux's Ctrl+B prefix; use Ctrl+E to switch panes. In GNU screen, Ctrl+A is the prefix, so press **Ctrl+A a** to select all, or use the right-click menu.
 - **Selecting with the terminal instead of note** (for example to copy the screen) needs Shift-drag, or Option-drag on macOS. Plain mouse clicks go to note.
 
 Terminals the server doesn't recognise (such as Ghostty's `xterm-ghostty` on older systems) and accounts without a UTF-8 locale are handled automatically.
