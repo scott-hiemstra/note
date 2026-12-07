@@ -1,4 +1,4 @@
-module note
+module github.com/scott-hiemstra/note
 
 go 1.27.4
 

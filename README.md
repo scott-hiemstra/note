@@ -12,4 +12,21 @@ Vi keys are optional (Alt+V).
 Press F1 inside for all keys, or F10 for the menu.
 Settings: `~/.config/note/config.yaml`. The theme can be any Chroma style.
 
-Build: `go build -o ~/.local/bin/note .`   Tests: `go test ./...`
+## Install
+
+Download a package from the [Releases](https://github.com/scott-hiemstra/note/releases) page:
+
+    sudo apt install ./note_*_amd64.deb      # Debian / Ubuntu
+    sudo dnf install ./note-*.x86_64.rpm     # Fedora / RHEL
+
+Or build it yourself (Go 1.27+):
+
+    go build -o ~/.local/bin/note ./src
+
+## Development
+
+The source is in `src/`. Run the tests with `go test ./...`.
+GitHub Actions tests and packages every push; the .deb and .rpm files are attached to each run.
+To publish a release, push a version tag:
+
+    git tag v0.1.0 && git push origin v0.1.0

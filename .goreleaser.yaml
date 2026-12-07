@@ -1,0 +1,77 @@
+# Builds note for Linux and packages it as .deb, .rpm and .tar.gz.
+# Local test: goreleaser release --snapshot --clean   (output in dist/)
+version: 2
+project_name: note
+
+builds:
+  - id: note
+    main: ./src
+    binary: note
+    env:
+      - CGO_ENABLED=0
+    goos: [linux]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - id: tarball
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+
+nfpms:
+  - id: packages
+    package_name: note
+    file_name_template: "{{ .ConventionalFileName }}"
+    vendor: Scott Hiemstra
+    maintainer: Scott Hiemstra <61464827+scott-hiemstra@users.noreply.github.com>
+    homepage: https://github.com/scott-hiemstra/note
+    description: |-
+      Terminal notes editor with autosave and JSON/XML/YAML formatting
+      A file list on the left and an autosaving editor on the right.
+      Highlights and pretty-prints JSON, XML and YAML blocks, searches
+      across notes, and has an optional vi mode. Works well over SSH.
+    license: MIT
+    section: editors
+    priority: optional
+    formats: [deb, rpm]
+    bindir: /usr/bin
+    suggests:
+      - wl-clipboard
+      - xclip
+    contents:
+      - src: README.md
+        dst: /usr/share/doc/note/README.md
+        file_info:
+          mode: 0644
+      - src: LICENSE
+        dst: /usr/share/doc/note/LICENSE
+        file_info:
+          mode: 0644
+      - src: LICENSE
+        dst: /usr/share/doc/note/copyright
+        file_info:
+          mode: 0644
+        packager: deb
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-dev.{{ .ShortCommit }}"
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  github:
+    owner: scott-hiemstra
+    name: note

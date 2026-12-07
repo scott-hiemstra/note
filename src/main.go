@@ -9,16 +9,24 @@ import (
 	"path/filepath"
 )
 
+// version is set at build time (-ldflags "-X main.version=...").
+var version = "dev"
+
 func main() {
+	showVersion := flag.Bool("version", false, "print the version and exit")
 	vi := flag.Bool("vi", false, "start in vi mode (saved to settings)")
 	noVi := flag.Bool("novi", false, "turn vi mode off (saved to settings)")
 	dirFlag := flag.String("dir", "", "notes folder (default from settings, normally ~/Notes)")
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "usage: note [--dir DIR] [--vi|--novi] [file]\n\n")
+		fmt.Fprintf(os.Stderr, "usage: note [--dir DIR] [--vi|--novi] [--version] [file]\n\n")
 		flag.PrintDefaults()
 		fmt.Fprintf(os.Stderr, "\nSettings: %s\n", configPath())
 	}
 	flag.Parse()
+	if *showVersion {
+		fmt.Println("note", version)
+		return
+	}
 
 	cfg, err := LoadConfig()
 	if err != nil {
