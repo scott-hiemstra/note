@@ -374,3 +374,23 @@ func TestTreeRefreshToEmpty(t *testing.T) {
 		t.Fatalf("periodic refresh missed removal (%d children)", n)
 	}
 }
+
+func TestSnippetKeepsShortLines(t *testing.T) {
+	got := snippet("Sam: reviewing the rate-limit proposal", 19, 4, 80)
+	if !strings.HasPrefix(got, "Sam: reviewing the ") {
+		t.Fatalf("short line was trimmed: %q", got)
+	}
+	long := strings.Repeat("x", 200) + "needle" + strings.Repeat("y", 50)
+	got = snippet(long, 200, 6, 60)
+	if !strings.HasPrefix(got, "…") || !strings.Contains(got, "needle") {
+		t.Fatalf("long line not scrolled to match: %q", got)
+	}
+}
+
+func TestViDoubleEqualsFormatsBlock(t *testing.T) {
+	e := newTestEditor(t, "intro\n\n{\"a\":\n1}\n\nend", true)
+	keys(e, "jj==")
+	if got := e.doc.Buf.Text(); got != "intro\n\n{\n    \"a\": 1\n}\n\nend" {
+		t.Fatalf("==: %q", got)
+	}
+}

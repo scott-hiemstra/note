@@ -935,7 +935,9 @@ func (v *Vi) lineOp(op rune, r1, r2 int) {
 		}
 		e.SetCursor(Pos{r1, v.firstNonBlank(r1)})
 	case '=':
-		e.Select(Pos{r1, 0}, Pos{r2, b.LineLen(r2)})
+		if r1 != r2 {
+			e.Select(Pos{r1, 0}, Pos{r2, b.LineLen(r2)})
+		} // a single line (==) formats the whole block under the cursor
 		e.Format(KindAuto)
 		e.doc.HasSel = false
 	}

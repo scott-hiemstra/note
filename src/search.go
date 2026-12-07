@@ -99,8 +99,9 @@ func containsFold(s, q []rune, fold bool) int {
 func snippet(text string, col, qlen, width int) string {
 	rs := []rune(strings.ReplaceAll(text, "\t", " "))
 	start := 0
-	if col > width/3 {
-		start = col - width/3
+	if len(rs) > width && col > width/3 {
+		// long line: scroll so the match sits a third of the way in
+		start = min(col-width/3, len(rs)-width)
 	}
 	end := min(len(rs), start+width)
 	col = max(col, start)

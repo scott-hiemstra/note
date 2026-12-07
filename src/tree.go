@@ -74,6 +74,8 @@ func (t *FileTree) toggle(n *tview.TreeNode, ref *nodeRef) {
 }
 
 func (t *FileTree) label(n *tview.TreeNode, ref *nodeRef) {
+	// applied last: SetColor would otherwise turn the highlight into the text colour
+	defer n.SetSelectedTextStyle(tcell.StyleDefault.Background(colSelection).Foreground(tcell.ColorWhite))
 	name := filepath.Base(ref.path)
 	if ref.path == t.root {
 		n.SetText("Notes").SetColor(colDir)
